@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run docs:build",
+  "outputDirectory": "docs/.vitepress/dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/rea",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/rea",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/rea/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}
