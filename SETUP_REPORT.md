@@ -9,16 +9,16 @@
 
 ## 2. Detected technology stack
 
-| Area | Detected |
-|---|---|
-| Language/runtime | TypeScript (ESM), Node.js |
-| Package manager | npm (`package-lock.json`, `packageManager: npm@11.21.3`) |
-| Build/orchestration | TypeScript compiler, Turbo (`turbo.json`), custom scripts in `scripts/` |
-| Tests | Vitest (`vitest.config.ts`, multiple test projects) |
-| Lint/format | oxlint, oxfmt, knip, jscpd |
+| Area                     | Detected                                                                                                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language/runtime         | TypeScript (ESM), Node.js                                                                                                                                                                            |
+| Package manager          | npm (`package-lock.json`, `packageManager: npm@11.21.3`)                                                                                                                                             |
+| Build/orchestration      | TypeScript compiler, Turbo (`turbo.json`), custom scripts in `scripts/`                                                                                                                              |
+| Tests                    | Vitest (`vitest.config.ts`, multiple test projects)                                                                                                                                                  |
+| Lint/format              | oxlint, oxfmt, knip, jscpd                                                                                                                                                                           |
 | Native/bridge components | Python bridges (`bridge/`, Hopper/IDA/mitmproxy/pwntools/agentenv), Java bridges (Ghidra/JADX), Swift/native helpers, Windows native addon (`native/windows/build/`, **missing in source checkout**) |
-| Docs/site | VitePress (`docs/`, `website/`), Python helper scripts |
-| Other ecosystems | Optional Frida dependency; third-party submodules declared in `.gitmodules` (binwalk, unblob, wakaru, ghidra-nativeaot, jadx-headless-mcp, etc.) |
+| Docs/site                | VitePress (`docs/`, `website/`), Python helper scripts                                                                                                                                               |
+| Other ecosystems         | Optional Frida dependency; third-party submodules declared in `.gitmodules` (binwalk, unblob, wakaru, ghidra-nativeaot, jadx-headless-mcp, etc.)                                                     |
 
 ## 3. Dependencies installed
 
@@ -44,11 +44,11 @@
 
 ## 6. Errors discovered and resolved
 
-| Error | Root cause | Fix | Verification |
-|---|---|---|---|
-| `npm run build:cached` failed: "This REA source loader requires the Node.js version pinned in .nvmrc..." | Active shell Node was v26.13.1; repo source loader requires Node 24.22.1 (`.nvmrc`) because Node 26 removed `stripTypeScriptTypes` transform mode used by `scripts/lib/verifier-source-loader.mjs`. | Downloaded official Node 24.22.1 Windows x64 zip to temp, verified SHA256, prepended it to PATH for build commands. | `node --version` reported v24.22.1; build scripts ran under Node 24. |
-| `build:cached` failed: "REA Windows native controls are unavailable: Missing packaged Windows native file native/windows/build/manifest.json..." | Source checkout lacks Windows native addon artifacts; `scripts/run-exclusive.mjs` requires them on Windows for artifact-lock ownership. CONTRIBUTING notes this is expected in source checkouts. | Bypassed `run-exclusive` by running `npm run compile` and `node scripts/generate-skill-metadata.mjs` directly after the deps check. Did not build the native addon (requires Linux/MinGW-w64 per `native/windows/README.md`). | `dist/` and `skills/` generated; CLI version/help and MCP stdio handshake verified. |
-| `node scripts/rea.mjs --version/--help` initially reported compiled runtime missing after interrupted build. | Earlier turbo/build runs were interrupted/timed out before producing required runtime files (`dist/cli-runtime/*`, `dist/mcp/main.js`). | Re-ran full `npm run compile` to completion (exit 0) and regenerated skills. | Verified: `node scripts/rea.mjs --version` returns `7.0.0`; `node scripts/rea.mjs --help` prints command list. |
+| Error                                                                                                                                            | Root cause                                                                                                                                                                                          | Fix                                                                                                                                                                                                                           | Verification                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `npm run build:cached` failed: "This REA source loader requires the Node.js version pinned in .nvmrc..."                                         | Active shell Node was v26.13.1; repo source loader requires Node 24.22.1 (`.nvmrc`) because Node 26 removed `stripTypeScriptTypes` transform mode used by `scripts/lib/verifier-source-loader.mjs`. | Downloaded official Node 24.22.1 Windows x64 zip to temp, verified SHA256, prepended it to PATH for build commands.                                                                                                           | `node --version` reported v24.22.1; build scripts ran under Node 24.                                           |
+| `build:cached` failed: "REA Windows native controls are unavailable: Missing packaged Windows native file native/windows/build/manifest.json..." | Source checkout lacks Windows native addon artifacts; `scripts/run-exclusive.mjs` requires them on Windows for artifact-lock ownership. CONTRIBUTING notes this is expected in source checkouts.    | Bypassed `run-exclusive` by running `npm run compile` and `node scripts/generate-skill-metadata.mjs` directly after the deps check. Did not build the native addon (requires Linux/MinGW-w64 per `native/windows/README.md`). | `dist/` and `skills/` generated; CLI version/help and MCP stdio handshake verified.                            |
+| `node scripts/rea.mjs --version/--help` initially reported compiled runtime missing after interrupted build.                                     | Earlier turbo/build runs were interrupted/timed out before producing required runtime files (`dist/cli-runtime/*`, `dist/mcp/main.js`).                                                             | Re-ran full `npm run compile` to completion (exit 0) and regenerated skills.                                                                                                                                                  | Verified: `node scripts/rea.mjs --version` returns `7.0.0`; `node scripts/rea.mjs --help` prints command list. |
 
 ## 7. Remaining issues
 
