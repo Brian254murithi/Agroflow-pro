@@ -18,6 +18,9 @@ export default defineConfig({
     "Reverse engineer binaries, applications, and runtime behavior with one CLI and MCP server.",
   lang: "en-US",
   base: "/rea/",
+  // Vercel projects configured for this repository expect the static output in
+  // dist/. Keep the VitePress default everywhere else, including GitHub Pages.
+  ...(process.env.VERCEL ? { outDir: "../dist" } : {}),
   rewrites,
   markdown: {
     config(md) {
